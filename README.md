@@ -12,6 +12,6 @@
 
 1：start.sh+index.js+package.json上传至服务器
 
-2：输入tuic/hy2/vless端口，保存
+2：5\6\7三行 输入tuic/hy2/vless端口，保存
 
 3：开机
