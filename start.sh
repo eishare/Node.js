@@ -2,9 +2,9 @@
 set -e
 
 # ================== 端口设置 ==================
-export TUIC_PORT=${TUIC_PORT:-"26531"}
+export TUIC_PORT=${TUIC_PORT:-"25927"}
 export HY2_PORT=${HY2_PORT:-""}
-export REALITY_PORT=${REALITY_PORT:-"26531"}
+export REALITY_PORT=${REALITY_PORT:-"25927"}
 
 # ================== 强制切换到脚本所在目录 ==================
 cd "$(dirname "$0")"
