@@ -1,48 +1,33 @@
-## 1. ✔ 最新xHTTP版Argo+TUIC方案：xHTTP抗封锁升级、H3(UDP)告别晚高峰龟速：
+## 1. ✔ NaiveProxy + xHTTP-H3 + xHTTP-Argo 三路互补方案（推荐）
 
-* **xHTTP(h3)Argo隧道**：手动切换http2/quic、隧道连接数；Cloudflare CDN边缘节点可见。
-                         xHTTP上下行h3标准UDP传输，突破封锁、晚高峰TCP拥塞
+直连伪装、UDP 直连、CDN 隧道三条完全不同的路径，按需手动开启，互为备份：
 
-* **极限精简与优化**：6级自适应匹配 + 主动内存回收机制。
+| 节点 | 路径 | 适合场景 |
+|---|---|---|
+| **NaiveProxy（H2/H3）** | 浏览器网络栈 + 域名证书直连 | 日常主力，流量特征最接近普通网页，抗封锁 |
+| **xHTTP-H3** | UDP 直连 | TCP 晚高峰拥塞、直连线路质量好时 |
+| **xHTTP-Argo 隧道** | Cloudflare CDN 中转 | 无公网端口、直连 IP 被封、UDP 被限速或阻断时 |
 
-  
-* **📌 适用场景**：
-  
-  * *xHTTP(h3)Argo隧道：直连线路质量差、UDP 被 QoS 限速或阻断，服务器未开放公网端口。
-  * TUIC：本地TCP拥塞严重、晚高峰拥塞时段。
+* **手动开关**：变量区填端口即部署、留空即关闭，协议与端口完全自选。
+* **自动证书**：DNS-01 + Cloudflare API 申请与续期，无需开放 80/443。
+* **核心自动更新**：Xray / sing-box / cloudflared 跟随最新版，校验通过才替换，失败自动回退。
+* **Argo 可调**：http2/quic 协议、隧道连接数手动切换，CDN 边缘节点日志可见。
+* **低内存优化**：6 级内存自适应匹配 + 主动内存回收。
 
+> 💡 128MB 低内存面板建议：Argo 必选，再从 NaiveProxy-H3 与 xHTTP-H3 中二选一，不要三路同时跑满。NaiveProxy 需客户端支持该协议（如 Hiddify、Karing、NekoBox）。
 
-## 2/3. 💡 双模Argo + TUIC方案：IP被墙、抗封锁、晚高峰UDP直连 黄金组合：
+## 2/3. 💡 双模 Argo + TUIC 方案
 
-  
-* **TCP/UDP双模 Argo隧道**：手动切换http2/quic、隧道连接数；Cloudflare CDN边缘节点可见。
+TCP/UDP 双模 Argo 隧道 + TUIC 直连的黄金组合：Argo 解决 IP 被墙、无公网端口，TUIC 解决晚高峰 TCP 拥塞。隧道协议与连接数可手动切换，边缘节点可见，同样带 6 级内存自适应与主动回收。
 
-* **极限精简与优化**：6级自适应匹配 + 主动内存回收机制。
+> “Argo+TUIC-64MB”适用 64MB 低内存环境，如 Freecloudpanel。
 
-  
-* **📌 适用场景**：
-  
-  * 双模Argo：直连线路质量差、UDP 被 QoS 限速或阻断，服务器未开放公网端口。
-  * TUIC：本地TCP拥塞严重、晚高峰拥塞时段。
+## 4. ⚡ 直连 sing-box 三协议方案（备选）
 
-### “Argo+TUIC-64MB”适用：64MB低内存环境，如Freecloudpanel。
+* **单端口**：可选 Hysteria2 + REALITY 或 TUIC + REALITY 组合；
+* **多端口（≥2 个）**：一键同时部署 Hysteria2 + TUIC v5 + VLESS-REALITY。
 
----
-
-### 4. ⚡ 直连 sing-box 三协议方案：高速、抗封锁直连（备选）：
-
-
-
-  * **面板仅开放单端口**：可选 hy2+reality 或 tuic+reality不同组合。
-    
-  * **面板开放多个端口（≥ 2个）**：支持一键同时部署 Hysteria2 + TUIC v5 + VLESS-REALITY。
-    
-* **📌 适用场景**：
-  
-  * 直连 线路良好、UDP极少被QoS。
-  * 平台已开放外部映射端口。
-
----
+适合直连线路良好、UDP 极少被 QoS、且平台已开放外部映射端口的环境。
 
 
 ### 📌兼容环境测试记录（持续更新中......）
