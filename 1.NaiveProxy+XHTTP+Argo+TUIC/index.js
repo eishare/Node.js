@@ -2,7 +2,7 @@
 { const w = process.stderr.write; process.stderr.write = (chunk, ...args) => typeof chunk === 'string' && chunk.includes('DeprecationWarning') ? true : w.apply(process.stderr, [chunk, ...args]); }
 
 
-// ========= NaiveProxy / xHTTP / TUIC / xHTTP 固定隧道 变量设置 =========
+// ========= NaiveProxy / xHTTP / xHTTP 固定隧道 / TUIC 变量设置 =========
 
 const CF_API_TOKEN = process.env.CF_API_TOKEN || "";                                  // Cloudflare API（只填一次，NaiveProxy/xHTTP/TUIC 可共用）
 
