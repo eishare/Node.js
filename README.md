@@ -1,20 +1,18 @@
-## 1. ✔ NaiveProxy + xHTTP-H3 + xHTTP-Argo 三路互补方案（推荐）
+## 1. ✔ NaiveProxy-H2/H3 + xHTTP-H2/H3 + xHTTP Argo-H2/H3 强势抗封锁方案（推荐）
 
-直连伪装、UDP 直连、CDN 隧道三条完全不同的路径，按需手动开启，互为备份：
 
 | 节点 | 路径 | 适合场景 |
 |---|---|---|
-| **NaiveProxy（H2/H3）** | 浏览器网络栈 + 域名证书直连 | 日常主力，流量特征最接近普通网页，抗封锁 |
-| **xHTTP-H3** | UDP 直连 | TCP 晚高峰拥塞、直连线路质量好时 |
-| **xHTTP-Argo 隧道** | Cloudflare CDN 中转 | 无公网端口、直连 IP 被封、UDP 被限速或阻断时 |
+| **NaiveProxy-H2/H3** | 浏览器网络栈 + 域名证书直连 | 日常主力，流量特征最接近普通网页，抗封锁 |
+| **xHTTP-H2/H3** | UDP 直连 | 上下行流量分离，弱代理特征 |
+| **xHTTP Argo-H2/H3** | Cloudflare CDN 中转 | 无公网端口、直连 IP 被封、UDP 被限速或阻断时 |
 
 * **手动开关**：变量区填端口即部署、留空即关闭，协议与端口完全自选。
-* **自动证书**：DNS-01 + Cloudflare API 申请与续期，无需开放 80/443。
-* **核心自动更新**：Xray / sing-box / cloudflared 跟随最新版，校验通过才替换，失败自动回退。
-* **Argo 可调**：http2/quic 协议、隧道连接数手动切换，CDN 边缘节点日志可见。
+* **自动证书**：DNS-01 + Cloudflare API 申请与续期，无需开放 80/443端口。
+* **双模Argo**：http2/quic 协议、隧道连接数手动切换。
 * **低内存优化**：6 级内存自适应匹配 + 主动内存回收。
 
-> 💡 128MB 低内存面板建议：Argo 必选，再从 NaiveProxy-H3 与 xHTTP-H3 中二选一，不要三路同时跑满。NaiveProxy 需客户端支持该协议（如 Hiddify、Karing、NekoBox）。
+> 💡 128MB 低内存面板建议：Argo 必选，再从 NaiveProxy-H3 与 xHTTP-H3 中二选一，不要三路同时跑满。NaiveProxy 需客户端支持该协议（如 v2rayN、Hiddify、NekoBox）。
 
 ## 2/3. 💡 双模 Argo + TUIC 方案
 
