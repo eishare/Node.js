@@ -1629,7 +1629,7 @@ async function main() {
   if (globalLinks.length > 0) {
     log(`[链接] 共生成 ${globalLinks.length} 个节点: ${globalLinks.map((l) => decodeURIComponent(l.split("#")[1] || "")).join(", ")}`);
     const base64Sub = Buffer.from(globalLinks.join("\r\n")).toString("base64");
-    const consoleFormatted = `====================== Base64 订阅/链接 ======================\n${base64Sub}\n==============================================================`;
+    const consoleFormatted = `====================== Base64 链接 ======================\n${base64Sub}\n==============================================================`;
 
     log(`\n${consoleFormatted}`);
     try {
