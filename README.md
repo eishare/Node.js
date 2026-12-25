@@ -35,7 +35,7 @@ TCP/UDP 双模 Argo 隧道 + TUIC 直连的黄金组合：Argo 解决 IP 被墙�
 
 |序 号| 平台名称 | 配置 (RAM / Disk / CPU) | 续期说明 |⚠️ 注意事项与网络限制 | 部署状态 |
 |:---| :--- | :--- | :--- | :--- | :---: |
-|1| **solare.cc** | `5 GB` / `25 GB` / `100%` | ✅ 保持活跃，暂不需续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议http2x4条连接，直连NaiveProxy|🟢 正常 |
+|1| **solare.cc** | `5 GB` / `25 GB` / `100%` | ✅ 保持活跃，暂不需续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议http2x4条连接，直连NaiveProxy|🟡 创建服务器需排队 |
 |2| **Katabump** | `308 MB` / `716 MB` / `25%` | 🔄 每 4 天手动续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议quic，直连NaiveProxy|🟢 正常 |
 |3| **Bot Hosting** | `256 MB` / `1 GB` / `20%` | 🔄 已迁移至新面板，每4天续期 |❌不开放 7844 端口<br>❌不支持Argo<br>✅推荐直连NaiveProxy |🟢 正常 |
 |4| **Lunes Host** | `128 MB` / `512 MB` / `15%` | 🔄 每 15 天登录控制台=续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议quic，直连NaiveProxy|🟢 正常 |
