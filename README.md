@@ -39,7 +39,7 @@ TCP/UDP 双模 Argo 隧道 + TUIC 直连的黄金组合：Argo 解决 IP 被墙�
 |2| **Katabump** | `308 MB` / `716 MB` / `25%` | 🔄 每 4 天手动续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议quic，直连NaiveProxy|🟢 正常 |
 |3| **Bot Hosting** | `256 MB` / `1 GB` / `20%` | 🔄 已迁移至新面板，每4天续期 |❌不开放 7844 端口<br>❌不支持Argo<br>✅推荐直连NaiveProxy |🟢 正常 |
 |4| **Lunes Host** | `128 MB` / `512 MB` / `15%` | 🔄 每 15 天登录控制台=续期 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议quic，直连NaiveProxy|🟢 正常 |
-|5| **host-ship** | `512 MB` / `1 GB` / `50%` | 🔄 手动续费，最长30天 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议http2x4条连接，直连NaiveProxy|🟢 正常 |
+|5| **host-ship** | `512 MB` / `1 GB` / `50%` | 🔄 手动续费，最长30天 |❌已开始封代理|❌ 封代理 |
 |6| **enzonic.com** | `512 MB` / `1 GB` / `100%` | 🔄 每7天手动续费 |✅推荐xHTTP版Argo隧道+H3模式，隧道协议http2x4条连接，直连NaiveProxy|🟢 正常 |
 |7| **Pella.app** | `100 MB` / `5 GB` / `10%` | 🔄 每 24 小时手动续期 |❌不开放 TCP/UDP 端口<br>✅**推荐xHTTP版Argo隧道+H3模式， 隧道协议必须：http2** |🟡 遇停机restart即可|
 |8| **Daki Hosting** | `512 MB` / `1 GB` / `50%` | 🔄 每 3手动续期 |❌不开放 TCP/UDP 端口<br>✅**推荐xHTTP版Argo隧道+H3模式， 隧道协议建议：http2** |🟡 等待免费入口开放中...|
